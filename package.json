@@ -1,0 +1,15 @@
+{
+  "name": "mana-restaurant-finder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bilingual restaurant finder for nearby places and Krishna district, Andhra Pradesh.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10251f">
+  <meta name="description" content="Find restaurants, cafes and food places near you and across Krishna district.">
+  <title>Mana Restaurant Finder</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Mana Restaurant Finder home">
+      <span class="brand-mark">మ</span>
+      <span><strong>Mana</strong><small>RESTAURANT FINDER</small></span>
+    </a>
+    <div class="top-actions">
+      <button id="languageBtn" class="ghost-btn" type="button" aria-label="Change language">తెలుగు</button>
+      <a class="about-link" href="#about" data-i18n="about">About</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="eyebrow">GOOD FOOD IS CLOSER THAN YOU THINK</p>
+        <h1 data-i18n="headline">Find your next<br><em>favourite place.</em></h1>
+        <p class="hero-sub" data-i18n="subhead">Discover restaurants, cafes and local food spots near you or across Krishna district.</p>
+        <div class="search-panel">
+          <div class="search-row">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="Search restaurant, cuisine or place..." data-i18n-placeholder="searchPlaceholder">
+            <button id="searchBtn" class="primary-btn" data-i18n="search">Search</button>
+          </div>
+          <div class="search-options">
+            <label class="scope-option"><input type="radio" name="scope" value="krishna" checked><span data-i18n="wholeDistrict">All Krishna district</span></label>
+            <label class="scope-option"><input type="radio" name="scope" value="nearby"><span data-i18n="nearMe">Near me</span></label>
+            <select id="radiusSelect" aria-label="Search radius">
+              <option value="3000">3 km</option><option value="5000" selected>5 km</option><option value="10000">10 km</option><option value="25000">25 km</option>
+            </select>
+          </div>
+        </div>
+        <p class="location-note" id="statusText" role="status" aria-live="polite">Search free community-mapped places. Location permission is only used for nearby search.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="food-plate"><div class="plate-inner"><span>🍛</span></div></div>
+        <span class="float-chip chip-one">🍽️ Local favourites</span>
+        <span class="float-chip chip-two">📍 Krishna, AP</span>
+        <span class="spark spark-one">✳</span><span class="spark spark-two">✦</span>
+      </div>
+    </section>
+
+    <section class="content-section" id="discover">
+      <div class="section-heading">
+        <div><p class="eyebrow" data-i18n="discoverEyebrow">EXPLORE YOUR AREA</p><h2 data-i18n="discoverTitle">Places to discover</h2></div>
+        <div class="result-meta" id="resultCount">0 places</div>
+      </div>
+      <div class="filter-row" aria-label="Restaurant filters">
+        <button class="filter-chip active" data-filter="all" data-i18n="allPlaces">All places</button>
+        <button class="filter-chip" data-filter="restaurant" data-i18n="restaurants">Restaurants</button>
+        <button class="filter-chip" data-filter="cafe" data-i18n="cafes">Cafes</button>
+        <button class="filter-chip" data-filter="fast_food" data-i18n="fastFood">Fast food</button>
+        <button class="filter-chip" data-filter="favorites" data-i18n="saved">Saved ♥</button>
+      </div>
+      <div class="results-layout">
+        <div class="results-column">
+          <div id="restaurantList" class="restaurant-list">
+            <div class="empty-state"><span>🍽️</span><h3>Ready to explore?</h3><p>Search Krishna district or use “Near me” to find food places around your location.</p><button class="primary-btn" id="startSearchBtn">Explore Krishna district</button></div>
+          </div>
+        </div>
+        <div class="map-column"><div class="map-toolbar"><strong data-i18n="mapTitle">Explore map</strong><span>© OpenStreetMap</span></div><div id="map" aria-label="Map showing restaurant locations"></div></div>
+      </div>
+    </section>
+
+    <section class="how-section" id="about">
+      <p class="eyebrow" data-i18n="howEyebrow">MADE FOR OUR MANA PLACES</p>
+      <h2 data-i18n="howTitle">Local discovery, made simple.</h2>
+      <div class="feature-grid">
+        <article class="feature-card"><span>📍</span><h3 data-i18n="feature1Title">Search nearby</h3><p data-i18n="feature1Text">Find mapped food places around your current location.</p></article>
+        <article class="feature-card"><span>🗺️</span><h3 data-i18n="feature2Title">Explore Krishna</h3><p data-i18n="feature2Text">Discover places across Krishna district, Andhra Pradesh.</p></article>
+        <article class="feature-card"><span>♥</span><h3 data-i18n="feature3Title">Save favourites</h3><p data-i18n="feature3Text">Keep a shortlist on this device for your next food trip.</p></article>
+      </div>
+      <p class="data-note" data-i18n="dataNote">Place information comes from OpenStreetMap contributors. Listings may be incomplete or out of date. Confirm details with the business before travelling.</p>
+    </section>
+  </main>
+
+  <footer><span>© <span id="year"></span> Mana Restaurant Finder</span><span data-i18n="footer">Made with ♥ for Krishna district</span></footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="/app.js"></script>
+</body>
+</html>
